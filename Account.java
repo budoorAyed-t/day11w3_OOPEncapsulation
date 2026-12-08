@@ -12,6 +12,22 @@ public class Account {
         this.balance = balance;
     }
 
+    public int credit(int x){
+        balance += x;
+        return balance();
+    }
+
+    public int debit(int x){
+        balance += x;;
+        return balance();
+    }
+
+    public int transferTo(int x, Account account){
+        balance -= x;
+        account.setBalance(account.getBalance()+x);
+        return balance;
+    }
+
     public void setID(String ID){
         this.ID = ID;
     }
