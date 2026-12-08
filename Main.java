@@ -44,13 +44,16 @@ public class Main {
         int service = choice();
         switch(service){
             case 1:
+                creditPrint(x);
+                successPrint("CR");
                 newBalancePrint(credit(amount()));;
                 break;
             case 2:
+                debitPrint(x);
                 int amount = amount();
                 if (availableAmount(amount)){
+                    successPrint("DR");
                     newBalancePrint(debit(amount));
-                    debit(amount);
                 }
                 else {
                     lowBalancePrint();
@@ -64,6 +67,8 @@ public class Main {
                             System.out.println("Invalid account. Can`t transfer money to the same account.");
                         }
                         else{
+                            transferToPrint(x, accountTransferTo);
+                            successPrint("Transfer");
                             newBalancePrint(transferTo(amountTO));
                         }
                     }
@@ -144,31 +149,8 @@ public class Main {
         return false;
     }
 
-    static int credit(int x){
-        creditPrint(x);
-        account.setBalance((account.getBalance() + x));
-        successPrint("CR");
-        return account.getBalance();
-    }
-
-    static int debit(int x){
-        debitPrint(x);
-        account.setBalance((account.getBalance() - x));;
-        successPrint("DR");
-        return account.getBalance();
-    }
-
     static boolean availableAmount(int x){
         return x <= account.getBalance();
-    }
-
-    static int transferTo(int x){
-        transferToPrint(x);
-        int balance = account.getBalance();
-        account.setBalance(balance - x);
-        successPrint("Transfer");
-        accountTransferTo.setBalance(accountTransferTo.getBalance()+x);
-        return account.getBalance();
     }
 
     static void transferToPrint(int x){
